@@ -1,0 +1,15 @@
+com\hnure\interactive\models\Transportation.class
+com\hnure\interactive\models\Status.class
+com\hnure\interactive\services\UserService.class
+com\hnure\interactive\controller\UserController.class
+com\hnure\interactive\repository\StatusRepository.class
+com\hnure\interactive\controller\TransportationController.class
+com\hnure\interactive\repository\CategoryRepository.class
+com\hnure\interactive\controller\MainController.class
+com\hnure\interactive\repository\ClientRepository.class
+com\hnure\interactive\repository\TransportationRepository.class
+com\hnure\interactive\models\Client.class
+com\hnure\interactive\services\TransportationService.class
+com\hnure\interactive\models\Category.class
+com\hnure\interactive\Application.class
+com\hnure\interactive\MVCConfig.class

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>main</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/styles/styles.css}">
+    <script th:src="@{/js/script.js}"></script>
+</head>
+<body>
+<header>
+    <div id="header1">
+        <a id="golovna" th:href="@{/main}">ГОЛОВНА</a>
+        <a id="vuhid" th:if="${session.user != null}" th:href="@{/user/logout}">ВИХІД</a>
+        <a id="vhid" th:if="${session.user == null}" th:href="@{/user/registration}">ВХІД</a>
+        <a id="poslugy" th:href="@{/main/services}">ПОСЛУГИ</a>
+    </div>
+</header>
+<main>
+    <div id="main1">
+        <div id="main_text"><h1>Вантажоперевезення по Україні</h1></div>
+        <a th:href="@{/order/create}" id="button1">Створити заказ</a>
+        <img id="img1" th:src="@{/icons/truck.png}">
+        <div id="how_text"><h1>Які вантажі перевозимо</h1><h3>Великий автопарк з усіх видів вантажівок дає нам можливість перевозити будь-яке майно. Завдяки високому увазі до якості навантаження, кріплення і розвантаження з ретельним контролем на кожному етапі наша компанія залишає всі вантажі в цілості й схоронності.</h3></div>
+    </div>
+</main>
+</body>
+</html>

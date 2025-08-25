@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вантажоперевезення по Україні</title>
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <link rel="stylesheet" th:href="@{/styles/reg_styles.css}">
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+    <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <div id="header1">
+        <a style="color: white; font-family: 'Wix Madefor Display', sans-serif;" id="golovna" th:href="@{/main}">ГОЛОВНА</a>
+        <a style="color: white; font-family: 'Wix Madefor Display', sans-serif;" id="poslugy" th:href="@{/main/services}">ПОСЛУГИ</a>
+    </div>
+</header>
+<main>
+    <div id="main1">
+        <div id="regist_text"><h1>Ваші замовлення</h1></div>
+        <div th:each="transportation : ${transportations}" id="zakaz" style="font-style: italic;">
+            <h3>Звідки: [(${transportation.dispatch})]</h3>
+            <h3>Куди: [(${transportation.arrival})]</h3>
+            <h3>Дата створення: [(${transportation.createDate})]</h3>
+            <h3>Дата перевезення: [(${transportation.transportationDate})]</h3>
+            <h3>Час: [(${transportation.transportationTime})]</h3>
+            <h3>Ціна: [(${transportation.price})]</h3>
+            <h3>Висота: [(${transportation.height})]</h3>
+            <h3>Довжина: [(${transportation.length})]</h3>
+            <h3>Ширина: [(${transportation.width})]</h3>
+            <h3>Вага: [(${transportation.weight})]</h3>
+            <h3>Тип послуги: [(${transportation.category.name})]</h3>
+            <br><br><br>
+        </div>
+        <h5><br> <a style="cursor: pointer; color: #337BBC; margin-left: 50%; padding-bottom: 50px;" th:href="@{/main}">До головної сторінки</a></h5>
+
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вантажоперевезення по Україні</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/styles/styles.css}">
+</head>
+<body>
+<header>
+    <div id="header1">
+        <a id="golovna" th:href="@{/main}">ГОЛОВНА</a>
+        <a id="poslugy" th:href="@{/main/services}">ПОСЛУГИ</a>
+        <a id="vuhid" th:if="${session.user != null}" th:href="@{/user/logout}">ВИХІД</a>
+        <a id="vhid" th:if="${session.user == null}" th:href="@{/user/login}">ВХІД</a>
+    </div>
+</header>
+<main>
+    <div id="main1" style="border: 1px solid rgba(0, 0, 0, 0);">
+        <h1 style="margin-left: 45%; margin-top: 30px;">Послуги</h1>
+        <img id="img2" th:src="@{/icons/img1.png}">
+        <img id="img3" th:src="@{/icons/img2.png}">
+        <h1 style="float: left; margin-left: 200px;">Перевезення речей</h1>
+        <h1 style="float: right; margin-right: 150px;">Контейнерні перевезення</h1>
+
+        <div id="how_text2">
+            <h2>Що впливає на вартість вантажоперевезень по Україні</h2>
+            <p style="font-size: larger;">Остаточна ціна залежить від:</p>
+            <ul style="font-size: larger;">
+                <li>типу і розміру вантажу</li>
+                <li>типу транспортного засобу</li>
+                <li>напрямку доставки</li>
+                <li>виду завантаження</li>
+            </ul>
+        </div>
+    </div>
+</main>
+</body>
+</html>

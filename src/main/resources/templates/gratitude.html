@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <title>Вантажоперевезення по Україні</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/styles/styles.css}">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header>
+        <div id="header1">
+            <a style="color: white; font-family: 'Wix Madefor Display', sans-serif;" id="golovna" th:href="@{/main}">ГОЛОВНА</a>
+            <a style="color: white; font-family: 'Wix Madefor Display', sans-serif;" id="poslugy" th:href="@{/main/services}">ПОСЛУГИ</a>
+        </div>
+    </header>
+    <main>
+        <div id="main1">
+            <div id="regist_text"><h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Дякуємо за замовлення</h1></div>
+            <div id="input">
+                <a th:href="@{/order}" id="button3">Переглянути свої замовлення</a>
+            </div>
+        </div>
+    </main>
+  </body>
+</html>

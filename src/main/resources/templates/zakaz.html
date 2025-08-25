@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вантажоперевезення по Україні</title>
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <link rel="stylesheet" th:href="@{/styles/reg_styles.css}">
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+    <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script th:src="@{/js/script.js}"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display&display=swap" rel="stylesheet">
+    <style>
+        .loginForm input[type=text], .loginForm input[type=password], .loginForm input[type=date], .loginForm input[type=time], .loginForm input[type=email], .loginForm input[type=number]{
+	margin-bottom:10px;
+}
+    </style>
+</head>
+<body>
+<header>
+    <div id="header1">
+        <a style="color: white; font-family: 'Wix Madefor Display', sans-serif;" id="golovna" th:href="@{/main}">ГОЛОВНА</a>
+        <a style="color: white; font-family: 'Wix Madefor Display', sans-serif;" id="poslugy" th:href="@{/main/services}">ПОСЛУГИ</a>
+    </div>
+</header>
+<main>
+    <div id="main1">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 col-md-offset-4 text-center">
+                    <div class="search-box">
+                        <div class="caption">
+                            <h2>Створення замовлення</h2>
+                        </div>
+                        <form action="/order/create" id="create" method="post" class="loginForm">
+                            <div class="input-group">
+                                <input th:field="*{transportation.dispatch}" type="text" id="dispatch"
+                                       class="form-control" placeholder="Звідки" required>
+                                <input th:field="*{transportation.arrival}" type="text" id="arrival"
+                                       class="form-control" placeholder="Куди" required>
+                                <input th:field="*{transportation.transportationDate}" type="date"
+                                       min="2023-04-29"
+                                       id="transportationDate" class="form-control" placeholder="Дата" required>
+                                <input th:field="*{transportation.transportationTime}" type="time"
+                                       id="transportationTime" class="form-control" placeholder="Час" required>
+                                <input th:field="*{transportation.height}" type="number" id="height" class="form-control"
+                                       placeholder="Висота"
+                                       required>
+                                <input th:field="*{transportation.width}" type="number" id="width" class="form-control"
+                                       placeholder="Ширина"
+                                       required>
+                                <input th:field="*{transportation.length}" type="number" id="length" class="form-control"
+                                       placeholder="Довжина"
+                                       required>
+                                <input th:field="*{transportation.weight}" type="number" id="weight" class="form-control"
+                                       placeholder="Вага (кг)" required>
+                                <input th:field="*{transportation.category.name}" type="text" id="list" list="list1"
+                                       class="form-control" placeholder="Тип послуги"
+                                       required>
+                                <datalist id="list1">
+                                    <option value="Контейнерні перевезення">
+                                    <option value="Перевезення речей">
+                                </datalist>
+                                <input style="margin-top: 5px;" type="submit" id="submit" form="create"
+                                       class="form-control"
+                                       value="Замовити">
+                                <input onclick="updateOutput()" style="margin-bottom: 5px;" type="button" id="price"
+                                       class="form-control"
+                                       value="Перевірити ціну (грн)">
+                                <br>
+                                <th:block th:fragment="price">
+                                    <div id="output" th:text="${price}"></div>
+                                </th:block>
+                                <script>
+                                    function updateOutput() {
+                                        var formData = {
+                                            height: $("#height").val(),
+                                            width: $("#width").val(),
+                                            length: $("#length").val(),
+                                            weight: $("#weight").val(),
+                                            transportationDate: $("#transportationDate").val(),
+                                            categoryName : $("#list").val(),
+                                        };
+                                        $.post("/order/price",formData).done(function (fragment) {
+                                            console.log(fragment);
+                                            $("#output").replaceWith(fragment);
+                                        });
+                                    }
+                                </script>
+                            </div>
+                        </form>
+                        <h5><br> <a style="cursor: pointer; color: #337BBC" th:href="@{/main}">До головної сторінки</a></h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вантажоперевезення по Україні</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/styles/styles.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles/reg_styles.css}">
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+    <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script th:src="@{/js/script.js}"></script>
+
+</head>
+<body>
+<header>
+    <div id="header1"></div>
+</header>
+<main>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 col-md-offset-4 text-center">
+                <div class="search-box">
+                    <div class="caption">
+                        <h2>Реєстрація</h2>
+                    </div>
+                    <form action="/user/registration" th:object="${user}" method="post" class="loginForm">
+                        <div class="input-group">
+                            <input th:field="*{name}" type="text" id="name" class="form-control" placeholder="Ім'я"
+                                   required minlength="5">
+                            <input th:field="*{email}" type="email" id="email" class="form-control"
+                                   placeholder="Пошта (необов’язково)"
+                                   required>
+                            <input th:field="*{telephone}" type="text" id="tel" class="form-control"
+                                   placeholder="Телефон" required
+                                   maxlength="10">
+                            <input th:field="*{password}" type="password" id="password" class="form-control"
+                                   placeholder="Пароль" required>
+                            <input type="password" id="password_confirm" class="form-control"
+                                   placeholder="Підтвердження паролю"
+                                   required>
+                            <input type="submit" id="submit" class="form-control" value="Зареєструватись">
+                        </div>
+                    </form>
+                    <a style="cursor: pointer;" th:href="@{/user/login}"><h5><br>Є акаунт?</h5></a>
+                    <!--TODO would it be better forward to main page instead back?
+                        firstly why we require button for back if it exists go back in browser-->
+                    <h5><br> <a style="cursor: pointer;" th:href="@{/main}">Назад</a></h5>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="aro-pswd_info">
+                    <div id="pswd_info">
+                        <h4>Пароль має містити:</h4>
+                        <ul>
+                            <li id="letter" class="invalid">Як мінімум <strong>одну букву</strong></li>
+                            <li id="capital" class="invalid">Як мінімум <strong>одну велику букву</strong></li>
+                            <li id="number" class="invalid">Як мінімум <strong>одну цифру</strong></li>
+                            <li id="length" class="invalid">Як мінімум <strong>8 знаків</strong></li>
+                            <li id="space" class="invalid">Використовувати<strong>
+                                [~,!,@,#,$,%,^,&,*,-,=,.,;,']</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

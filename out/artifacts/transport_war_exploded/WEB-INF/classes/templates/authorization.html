@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вантажоперевезення по Україні</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/styles/reg_styles.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles/styles.css}">
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+    <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script th:src="@{/js/script.js}"></script>
+</head>
+<body>
+<header>
+    <div id="header1">
+        <a style="color: white" id="golovna" th:href="@{/main}">ГОЛОВНА</a>
+        <a style="color: white" id="vhid" th:if="${session.user == null}" th:href="@{/user/registration}">Реєстрація</a>
+        <a style="color: white" id="poslugy" th:href="@{/main/services}">ПОСЛУГИ</a>
+    </div>
+</header>
+<main>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 col-md-offset-4 text-center">
+                <div class="search-box">
+                    <div class="caption">
+                        <h2>Авторизація</h2>
+                    </div>
+                    <form action="/user/login" th:object="${user}" method="post" class="loginForm">
+                        <div class="input-group">
+                            <input th:field="*{telephone}" type="text" id="telephone" class="form-control"
+                                   placeholder="Телефон" required
+                                   maxlength="10">
+                            <input th:field="*{password}" type="password" id="password" class="form-control"
+                                   placeholder="Пароль" required>
+                            <input type="submit" id="submit" class="form-control" value="Увійти">
+                        </div>
+                    </form>
+                    <!--TODO create error label-->
+                    <label th:if="${session.error!=null}" th:text="${session.error}"></label>
+                    <!--TODO would it be better forward to main page instead back?
+    firstly why we require button for back if it exists go back in browser-->
+                    <h5><br> <a style="cursor: pointer;" th:href="@{/main}">Назад</a></h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
